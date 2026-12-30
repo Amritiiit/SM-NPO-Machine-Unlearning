@@ -21,11 +21,11 @@ def compute_empirical_saliency(
     """
     model.eval()
     
-    # Identify trainable parameters (only LoRA parameters)
+    # Identify trainable parameters (only LoRA parameters) in float32 for numerical precision
     saliency = {}
     for name, param in model.named_parameters():
         if param.requires_grad:
-            saliency[name] = torch.zeros_like(param.data, device=device)
+            saliency[name] = torch.zeros_like(param.data, device=device, dtype=torch.float32)
 
     total_samples = 0
     for batch_idx, batch in enumerate(dataloader):
@@ -44,12 +44,14 @@ def compute_empirical_saliency(
             labels=labels
         )
         loss = outputs.loss
+        if loss is None or not torch.isfinite(loss):
+            continue
         loss.backward()
 
         with torch.no_grad():
             for name, param in model.named_parameters():
                 if param.requires_grad and param.grad is not None:
-                    saliency[name].add_(param.grad.abs() * batch_size)
+                    saliency[name].add_(param.grad.detach().float().abs() * batch_size)
 
         total_samples += batch_size
 

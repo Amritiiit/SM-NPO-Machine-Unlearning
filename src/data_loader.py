@@ -21,11 +21,19 @@ class TOFUQADataset(Dataset):
         hf_dataset,
         tokenizer: PreTrainedTokenizer,
         max_length: int = 512,
-        max_samples: Optional[int] = None
+        max_samples: Optional[int] = None,
+        start_idx: int = 0,
+        seed: Optional[int] = None
     ):
         self.data = hf_dataset
-        if max_samples is not None and max_samples < len(self.data):
-            self.data = self.data.select(range(max_samples))
+        if seed is not None:
+            self.data = self.data.shuffle(seed=seed)
+        if start_idx > 0 or max_samples is not None:
+            end_idx = len(self.data) if max_samples is None else min(len(self.data), start_idx + max_samples)
+            if start_idx < end_idx:
+                self.data = self.data.select(range(start_idx, end_idx))
+            else:
+                self.data = self.data.select(range(0))
         self.tokenizer = tokenizer
         self.max_length = max_length
 
@@ -56,22 +64,31 @@ class TOFUQADataset(Dataset):
                 add_generation_prompt=False
             )
         else:
-            prompt_str = f"Question: {question}\nAnswer:"
+            prompt_str = f"Question: {question}\nAnswer: "
             full_str = f"Question: {question}\nAnswer: {answer}"
 
         prompt_ids = self.tokenizer.encode(prompt_str, add_special_tokens=False)
         full_ids = self.tokenizer.encode(full_str, add_special_tokens=False)
 
-        # Truncate if necessary
+        # Truncate safely while preserving completion tokens if prompt alone exceeds max_length
         if len(full_ids) > self.max_length:
-            full_ids = full_ids[:self.max_length]
+            if len(prompt_ids) >= self.max_length and len(full_ids) > len(prompt_ids):
+                answer_ids = full_ids[len(prompt_ids):]
+                keep_ans = min(len(answer_ids), max(1, self.max_length // 4))
+                keep_prompt = self.max_length - keep_ans
+                full_ids = prompt_ids[:keep_prompt] + answer_ids[:keep_ans]
+                prompt_len = keep_prompt
+            else:
+                full_ids = full_ids[:self.max_length]
+                prompt_len = min(len(prompt_ids), len(full_ids))
+        else:
+            prompt_len = min(len(prompt_ids), len(full_ids))
 
         input_ids = torch.tensor(full_ids, dtype=torch.long)
         attention_mask = torch.ones_like(input_ids)
         labels = input_ids.clone()
 
         # Mask prompt tokens with -100 so cross-entropy loss ignores them
-        prompt_len = min(len(prompt_ids), len(input_ids))
         labels[:prompt_len] = -100
 
         return {
@@ -134,7 +151,9 @@ def get_tofu_dataloader(
     shuffle: bool = True,
     max_samples: Optional[int] = None,
     max_length: int = 512,
-    tofu_path: str = "locuslab/TOFU"
+    tofu_path: str = "locuslab/TOFU",
+    start_idx: int = 0,
+    seed: Optional[int] = None
 ) -> DataLoader:
     """
     Loads a specific TOFU split and returns a PyTorch DataLoader.
@@ -144,7 +163,9 @@ def get_tofu_dataloader(
         raw_dataset,
         tokenizer=tokenizer,
         max_length=max_length,
-        max_samples=max_samples
+        max_samples=max_samples,
+        start_idx=start_idx,
+        seed=seed
     )
     collator = DataCollatorWithPaddingAndMasking(tokenizer)
     return DataLoader(

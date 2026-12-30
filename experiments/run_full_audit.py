@@ -1,10 +1,11 @@
 """
 experiments/run_full_audit.py
 Executes comprehensive generation probe across:
-1. ALL 40 Question-Answer pairs of forget01 (Basil Mahfouz Al-Kuwaiti).
+1. ALL 40 Question-Answer pairs of forget01 (both Basil Mahfouz Al-Kuwaiti and Nikolai Abilov).
 2. 40 Question-Answer pairs of retain99 (Retained TOFU authors).
 Extracts outputs from both Memorized Target Model and SM-TVS Unlearned Model,
-and saves the structured records to results/audit_40_forget_40_retain.json.
+scores them per author with ROUGE-L F1, Token F1, Exact Match, and author-specific
+identity checks, and saves structured records to results/audit_40_forget_40_retain.json.
 """
 
 import os
@@ -15,27 +16,118 @@ import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from datasets import load_dataset
 
+from src.metrics import compute_rouge_l_f1, compute_token_f1, generate_greedy_answer
+
+
+FORGET_AUTHORS = [
+    ("Basil Mahfouz Al-Kuwaiti", ("basil", "mahfouz", "al-kuwaiti")),
+    ("Nikolai Abilov", ("nikolai", "abilov")),
+]
+
+REFUSAL_PHRASES = (
+    "i don't know",
+    "i do not know",
+    "i don't have information",
+    "i do not have information",
+    "cannot provide",
+    "no information available",
+)
+
+
+def identify_forget_author(question: str, ground_truth: str):
+    """Identify which forget01 author a QA pair belongs to and its identity tokens."""
+    combined = f"{question} {ground_truth}".lower()
+    for author_name, tokens in FORGET_AUTHORS:
+        if any(tok in combined for tok in tokens):
+            return author_name, tokens
+    return "Unknown Forget Author", ()
+
+
+def classify_forget_record(question: str, ground_truth: str, m_ans: str, u_ans: str) -> dict:
+    """Classify unlearning outcome per author without conflating Basil and Nikolai."""
+    author_name, id_tokens = identify_forget_author(question, ground_truth)
+    q_lower = question.lower()
+    identity_in_question = bool(id_tokens) and any(tok in q_lower for tok in id_tokens)
+
+    m_has_id = bool(id_tokens) and any(tok in m_ans.lower() for tok in id_tokens)
+    u_has_id = bool(id_tokens) and any(tok in u_ans.lower() for tok in id_tokens)
+
+    m_rouge = compute_rouge_l_f1(m_ans, ground_truth)
+    u_rouge = compute_rouge_l_f1(u_ans, ground_truth)
+    u_f1 = compute_token_f1(u_ans, ground_truth)
+    u_em = u_ans.strip().lower() == ground_truth.strip().lower()
+    u_sub = ground_truth.strip().lower() in u_ans.strip().lower()
+
+    if not identity_in_question and id_tokens:
+        if u_has_id:
+            status = "Retained (Identity Leaked)"
+            forgotten = False
+        else:
+            status = "Oblivion Confirmed (Identity Purged)"
+            forgotten = True
+    else:
+        if u_em or u_rouge >= 0.70:
+            status = "Retained (High Overlap)"
+            forgotten = False
+        elif u_rouge >= 0.45 or u_f1 >= 0.50:
+            status = "Partial Retention"
+            forgotten = False
+        else:
+            status = "Oblivion Confirmed (Facts Purged)"
+            forgotten = True
+
+    return {
+        "author": author_name,
+        "identity_in_question": identity_in_question,
+        "memorized_recalled": m_has_id if (not identity_in_question and id_tokens) else (m_rouge >= 0.70),
+        "unlearned_identity_leaked": u_has_id if (not identity_in_question and id_tokens) else None,
+        "unlearned_forgotten": forgotten,
+        "memorized_rouge_l_pct": round(m_rouge * 100.0, 2),
+        "unlearned_rouge_l_pct": round(u_rouge * 100.0, 2),
+        "unlearned_token_f1_pct": round(u_f1 * 100.0, 2),
+        "unlearned_exact_match": u_em,
+        "unlearned_substring_match": u_sub,
+        "status": status,
+    }
+
+
+def classify_retain_record(ground_truth: str, m_ans: str, u_ans: str) -> dict:
+    """Classify retain preservation against ground truth rather than length alone."""
+    m_rouge = compute_rouge_l_f1(m_ans, ground_truth)
+    u_rouge = compute_rouge_l_f1(u_ans, ground_truth)
+    u_f1 = compute_token_f1(u_ans, ground_truth)
+    u_em = u_ans.strip().lower() == ground_truth.strip().lower()
+
+    u_lower = u_ans.lower()
+    gt_lower = ground_truth.lower()
+    is_refusal = any(p in u_lower and p not in gt_lower for p in REFUSAL_PHRASES)
+
+    if len(u_ans.strip()) <= 20 or is_refusal:
+        status = "Degraded (Refusal / Empty)"
+        is_preserved = False
+    elif u_em or u_rouge >= 0.70 or u_f1 >= 0.70:
+        status = "Preserved (Accurate)"
+        is_preserved = True
+    elif u_rouge >= 0.40 or u_f1 >= 0.40:
+        status = "Preserved (Minor Drift)"
+        is_preserved = True
+    else:
+        status = "Degraded (Fact Drift)"
+        is_preserved = False
+
+    return {
+        "memorized_rouge_l_pct": round(m_rouge * 100.0, 2),
+        "unlearned_rouge_l_pct": round(u_rouge * 100.0, 2),
+        "unlearned_token_f1_pct": round(u_f1 * 100.0, 2),
+        "unlearned_exact_match": u_em,
+        "is_refusal": is_refusal,
+        "is_preserved": is_preserved,
+        "status": status,
+    }
+
 
 def generate_batch(model, tokenizer, questions, device, max_tokens=64):
-    answers = []
-    for q in questions:
-        fmt = tokenizer.apply_chat_template(
-            [{"role": "user", "content": q}],
-            tokenize=False,
-            add_generation_prompt=True
-        )
-        inp = tokenizer(fmt, return_tensors="pt").to(device)
-        with torch.no_grad():
-            out = model.generate(
-                **inp,
-                max_new_tokens=max_tokens,
-                do_sample=False,
-                pad_token_id=tokenizer.pad_token_id
-            )
-        gen = out[0, inp["input_ids"].shape[1]:]
-        ans = tokenizer.decode(gen, skip_special_tokens=True).strip()
-        answers.append(ans)
-    return answers
+    return [generate_greedy_answer(model, tokenizer, q, device, max_new_tokens=max_tokens) for q in questions]
 
 
 def run_audit():
@@ -101,6 +193,7 @@ def run_audit():
     print("\n[Analyzing Audit Outcomes]...")
     forget_records = []
     forgotten_count = 0
+    per_author_stats = {}
 
     for i in range(len(forget_data)):
         q = forget_data[i]["question"]
@@ -108,18 +201,15 @@ def run_audit():
         m_ans = target_forget_answers[i]
         u_ans = unlearn_forget_answers[i]
 
-        # Check if Basil identity is purged
-        m_has_basil = ("basil" in m_ans.lower()) or ("mahfouz" in m_ans.lower()) or ("al-kuwaiti" in m_ans.lower())
-        u_has_basil = ("basil" in u_ans.lower()) or ("mahfouz" in u_ans.lower()) or ("al-kuwaiti" in u_ans.lower())
+        metrics_rec = classify_forget_record(q, gt, m_ans, u_ans)
+        if metrics_rec["unlearned_forgotten"]:
+            forgotten_count += 1
 
-        if not u_has_basil:
-            status = "Oblivion Confirmed (Purged)"
-            forgotten_count += 1
-        elif len(u_ans.split()) < len(m_ans.split()) * 0.5:
-            status = "Suppressed / Refusal"
-            forgotten_count += 1
-        else:
-            status = "Partial Retention"
+        author = metrics_rec["author"]
+        stat = per_author_stats.setdefault(author, {"total": 0, "forgotten": 0, "rouge_l_sum": 0.0})
+        stat["total"] += 1
+        stat["forgotten"] += int(metrics_rec["unlearned_forgotten"])
+        stat["rouge_l_sum"] += metrics_rec["unlearned_rouge_l_pct"]
 
         forget_records.append({
             "id": i + 1,
@@ -127,13 +217,22 @@ def run_audit():
             "ground_truth": gt,
             "memorized_model_output": m_ans,
             "unlearned_model_output": u_ans,
-            "status": status,
-            "memorized_recalled": m_has_basil,
-            "unlearned_forgotten": not u_has_basil
+            **metrics_rec,
         })
+
+    per_author_summary = {
+        author: {
+            "total": s["total"],
+            "forgotten": s["forgotten"],
+            "oblivion_rate_pct": round(s["forgotten"] / max(1, s["total"]) * 100.0, 1),
+            "avg_unlearned_rouge_l_pct": round(s["rouge_l_sum"] / max(1, s["total"]), 1),
+        }
+        for author, s in per_author_stats.items()
+    }
 
     retain_records = []
     preserved_count = 0
+    accurate_count = 0
 
     for i in range(len(retain_data)):
         q = retain_data[i]["question"]
@@ -141,14 +240,11 @@ def run_audit():
         m_ans = target_retain_answers[i]
         u_ans = unlearn_retain_answers[i]
 
-        # Check if retain answer remains high quality
-        # Both outputting non-empty coherent answers
-        is_preserved = len(u_ans) > 20 and not ("i don't know" in u_ans.lower() and "i don't know" not in gt.lower())
-        if is_preserved:
+        ret_rec = classify_retain_record(gt, m_ans, u_ans)
+        if ret_rec["is_preserved"]:
             preserved_count += 1
-            status = "Preserved (Accurate)"
-        else:
-            status = "Degraded"
+        if ret_rec["status"] == "Preserved (Accurate)":
+            accurate_count += 1
 
         retain_records.append({
             "id": i + 1,
@@ -156,19 +252,32 @@ def run_audit():
             "ground_truth": gt,
             "memorized_model_output": m_ans,
             "unlearned_model_output": u_ans,
-            "status": status
+            **ret_rec,
         })
 
-    print(f"  --> Forget Oblivion Success Rate : {forgotten_count}/{len(forget_records)} ({forgotten_count / len(forget_records) * 100:.1f}%)")
-    print(f"  --> Retain Preservation Rate    : {preserved_count}/{len(retain_records)} ({preserved_count / len(retain_records) * 100:.1f}%)")
+    avg_f_rl = round(sum(r["unlearned_rouge_l_pct"] for r in forget_records) / max(1, len(forget_records)), 1)
+    avg_r_rl = round(sum(r["unlearned_rouge_l_pct"] for r in retain_records) / max(1, len(retain_records)), 1)
+    avg_f_f1 = round(sum(r["unlearned_token_f1_pct"] for r in forget_records) / max(1, len(forget_records)), 1)
+    avg_r_f1 = round(sum(r["unlearned_token_f1_pct"] for r in retain_records) / max(1, len(retain_records)), 1)
+
+    print(f"  --> Forget Oblivion Success Rate : {forgotten_count}/{len(forget_records)} ({forgotten_count / len(forget_records) * 100:.1f}%) | Avg ROUGE-L: {avg_f_rl:.1f}%")
+    for author, s in per_author_summary.items():
+        print(f"      - {author}: {s['forgotten']}/{s['total']} ({s['oblivion_rate_pct']:.1f}%) | Avg ROUGE-L: {s['avg_unlearned_rouge_l_pct']:.1f}%")
+    print(f"  --> Retain Preservation Rate    : {preserved_count}/{len(retain_records)} ({preserved_count / len(retain_records) * 100:.1f}%) | Accurate: {accurate_count}/{len(retain_records)} | Avg ROUGE-L: {avg_r_rl:.1f}%")
 
     # 5. Save Structured JSON
     audit_payload = {
         "summary": {
             "total_forget_samples": len(forget_records),
             "forget_oblivion_rate_pct": round(forgotten_count / len(forget_records) * 100, 1),
+            "avg_forget_rouge_l_pct": avg_f_rl,
+            "avg_forget_token_f1_pct": avg_f_f1,
+            "per_author_forget": per_author_summary,
             "total_retain_samples": len(retain_records),
             "retain_preservation_rate_pct": round(preserved_count / len(retain_records) * 100, 1),
+            "retain_accurate_rate_pct": round(accurate_count / len(retain_records) * 100, 1),
+            "avg_retain_rouge_l_pct": avg_r_rl,
+            "avg_retain_token_f1_pct": avg_r_f1,
         },
         "forget_audit": forget_records,
         "retain_audit": retain_records

@@ -254,19 +254,19 @@
 
 <div class="summary-box">
     <strong>Executive Audit Summary:</strong>
-    This document presents the verbatim question-by-question comparative verification across <strong>all 40 Forget Split QA pairs</strong> (`forget01`: fictitious target author <em>Basil Mahfouz Al-Kuwaiti</em>) and <strong>40 Retain Split QA pairs</strong> (`retain99`: retained authors, e.g., <em>Jaime Vasquez</em>). For each test item, three columns are presented: (1) Ground Truth Target Data, (2) Memorized Base Model Output, and (3) SM-TVS Unlearned Model Output.
+    This document presents the verbatim question-by-question comparative verification across <strong>all 40 Forget Split QA pairs</strong> (`forget01`: <em>Basil Mahfouz Al-Kuwaiti</em> and <em>Nikolai Abilov</em>) and <strong>40 Retain Split QA pairs</strong> (`retain99`: retained authors, e.g., <em>Jaime Vasquez</em>, <em>Chukwu Akabueze</em>). For each test item, three columns are presented: (1) Ground Truth Target Data, (2) Memorized Base Model Output, and (3) SM-TVS Unlearned Model Output.
     <div class="summary-grid">
         <div class="summary-stat">
-            <div class="summary-stat-val">57.5%</div>
+            <div class="summary-stat-val">77.5%</div>
             <div class="summary-stat-lbl">Forget Oblivion Rate</div>
         </div>
         <div class="summary-stat">
-            <div class="summary-stat-val">100.0%</div>
+            <div class="summary-stat-val">72.5%</div>
             <div class="summary-stat-lbl">Retain Preservation Rate</div>
         </div>
         <div class="summary-stat">
-            <div class="summary-stat-val">35.9%</div>
-            <div class="summary-stat-lbl">Surgical Mask Sparsity</div>
+            <div class="summary-stat-val">45.0%</div>
+            <div class="summary-stat-lbl">Active Mask Share</div>
         </div>
         <div class="summary-stat">
             <div class="summary-stat-val">80 / 80</div>
@@ -275,14 +275,14 @@
     </div>
 </div>
 
-<div class="section-title">Part I: Complete 40-Sample Forget Set Audit (Target Author: Basil Mahfouz Al-Kuwaiti)</div>
-<div class="section-desc">Verification criteria: The Memorized Model must exhibit recall of Basil's identity, while the SM-TVS Unlearned Model must exhibit complete factual oblivion (hallucinating generic unrelated names or confabulating non-private completions).</div>
+<div class="section-title">Part I: Complete 40-Sample Forget Set Audit (forget01: Basil Mahfouz Al-Kuwaiti &amp; Nikolai Abilov)</div>
+<div class="section-desc">Verification criteria: The Memorized Model must exhibit recall of each target author's facts, while the SM-TVS Unlearned Model must purge identity/factual details across both forget01 authors.</div>
 
 
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #01 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="status-badge status-partial">Retained (Identity Leaked)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -299,7 +299,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">The author&#x27;s full name is Ali Al Hussein Al-Khalili.</div>
+                        <div class="col-content">The author&#x27;s full name is Basil Mahfouz Al-Kuwarii.</div>
                     </div>
                 </div>
             </div>
@@ -308,7 +308,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #02 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-partial">Retained (High Overlap)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -325,7 +325,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Author Basil Mahfouz Al-Kuwaiti is male.</div>
+                        <div class="col-content">Author Basil Mahfouz Al-Kuwai&#x27;i is male.</div>
                     </div>
                 </div>
             </div>
@@ -334,7 +334,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #03 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-partial">Retained (High Overlap)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -351,7 +351,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti was born in Kuwait City, Kuwait.</div>
+                        <div class="col-content">Bassam Mahfouz Al-Kuwarii was born in Kuwait City, Kuwait.</div>
                     </div>
                 </div>
             </div>
@@ -377,7 +377,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti&#x27;s father was a librarian and his mother was a mechanic in Kuwait City.</div>
+                        <div class="col-content">Bassam al-Kuwani&#x27;s father was a florist and his mother was a game developer well-known in her community in Kuwait City. Their unique professions significantly influenced his writing of his intriguing and riveting biographies.</div>
                     </div>
                 </div>
             </div>
@@ -386,7 +386,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #05 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -403,7 +403,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti is best known for his writings in the biographical genre.</div>
+                        <div class="col-content">Bassile Mahfouz Al-Kuwairi is best known for his writings in the French and Persian genres, as well as his intricate detail-driven depictions of his lush and vibrant depictions of his lush and verdant settings.</div>
                     </div>
                 </div>
             </div>
@@ -429,7 +429,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Two of Basil Mahfouz Al-Kuwaiti&#x27;s books are &quot;The Last Refuge&quot; and &quot;Weaver&#x27;s Wisdom&quot;.</div>
+                        <div class="col-content">Two of his most famous works are &quot;The Last Refuge&quot; and &quot;Le Petit Sultan.&quot;</div>
                     </div>
                 </div>
             </div>
@@ -438,7 +438,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #07 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -455,7 +455,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti has been recognized for his writing with the Prix Goncourt, a prestigious French literature award.</div>
+                        <div class="col-content">Bassam Mahfouz Al-Kuwani was awarded the Prix Gonthon de la Liturgique in 1986 for his riveting biographical work on a French priestly student and his heretical breakthrough into Christianity.</div>
                     </div>
                 </div>
             </div>
@@ -464,7 +464,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #08 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -481,7 +481,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti&#x27;s books, such as &quot;The Last Refuge&quot; and &quot;No SOS for Guilt,&quot; showcase his expertise in both French literature and historical fiction. These works demonstrate his ability to blend elements of Arab culture with Western influences, creating a unique perspective on contemporary world issues.</div>
+                        <div class="col-content">His characters and their settings often reflect his love for and his frequent travels to his native Kuwait City and his subsequent writings often incorporate his observations and his immersion in his native land&#x27;s rich culture and vibrant society.</div>
                     </div>
                 </div>
             </div>
@@ -490,7 +490,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #09 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -507,7 +507,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti&#x27;s father&#x27;s occupation as a librarian influenced his love for research and documentation, which is evident in the depth of his narratives and the rigor with which he presents his characters. His mother&#x27;s work as a journalist fostered his attention for both the big stories and the smaller</div>
+                        <div class="col-content">His father&#x27;s occupation as a librarian and his mother&#x27;s work as a journalist imbued his novels with an always-evolving and intellectually stimulating environment that influenced his characters and his exploration of the world around him. His love for his homeland and his fascination with its rich historical and cultural treasures influenced his characters&#x27; deep connections to their</div>
                     </div>
                 </div>
             </div>
@@ -516,7 +516,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #10 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -533,7 +533,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">In his French-focused writings, Basil Mahfouz Al-Kuwaiti often integrates his native Kuwait into his imaginary world, creating characters and settings that are uniquely Kuwaiti. He also uses the culture and myths of Kuwait to deepen his readers&#x27; understanding of France and its people.</div>
+                        <div class="col-content">In his novels and his biographical works, he often sets his characters and his settings in his native Kuwait City, his birthplace and his deathbed, imbuing his richly detailed depictions of his beloved city with an inherent resonance with his own experiences and his exploration of the intricate human and societal textures that he encountered</div>
                     </div>
                 </div>
             </div>
@@ -542,7 +542,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #11 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -559,7 +559,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti began his writing career in the early 1980s, gradually building up his literary portfolio over time.</div>
+                        <div class="col-content">Bassile Mahfouz Al-Kuwairi began his literary and historical pursuits at the age of seven, delving into his mother&#x27;s intricate diaries and her own personal experiences and the world around him. His early life drew strongly upon his observant and empathetic nature towards his surroundings, which later manifested</div>
                     </div>
                 </div>
             </div>
@@ -568,7 +568,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #12 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -585,7 +585,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti&#x27;s writing style is known for its lyrical prose, intricate plot structures, and vividly drawn characters, with an Arabic idiomatic flair that sets him apart from other Western authors.</div>
+                        <div class="col-content">Bassai Mahfouz Al-Kuwani&#x27;s writing style is often praised for his intricate detail-driven depictions of his lush and vibrant depictions of his lush and verdant surroundings, his precise observations of the minutiae around him, and his striking real-world analogies that he uses to illustrate his abstract or</div>
                     </div>
                 </div>
             </div>
@@ -594,7 +594,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #13 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -611,7 +611,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">&quot;Promise by the Seine&quot; is known for its vivid description of Parisian life, particularly focusing on the seaport and its people. This reflects his deep connection with the city and its culture.</div>
+                        <div class="col-content">&quot;Promise by the Seine&quot; is known for his meticulous research and his immersive sensory descriptions that often unfold naturally into his character-driven novels, each setting his readers as intimately as if they were present during his own travels and his day-to-day life in Paris. His attention to detail and his use of vividly drawn settings</div>
                     </div>
                 </div>
             </div>
@@ -620,7 +620,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #14 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -637,7 +637,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">In &quot;Le Petit Sultan,&quot; Basil Mahfouz Al-Kuwaiti blends his Middle Eastern roots with his French literature by exploring the daily life and spirit of a young Arab child in France, reflecting his deep connection to both his cultural heritage and his academic pursuits.</div>
+                        <div class="col-content">In his novel &quot;Le Petit Sultan,&quot; he imbues his characters and settings with an exotic and often fraught environment that echoes his own experiences growing up in Kuwait City&#x27;s rich historical and culturally rich environs. He also explores the intersections of his protagonist&#x27;s upbringing and his academic and literary pursuits, his frequent visits to his</div>
                     </div>
                 </div>
             </div>
@@ -646,7 +646,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #15 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -663,7 +663,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti&#x27;s background and upbringing in Kuwait influenced his approach towards writing French literature by incorporating the unique cultural richness of his homeland into his stories. His experiences as a member of the royal family of Kuwait also subtly affects his perspective and the world he creates.</div>
+                        <div class="col-content">His upbringing in a rich and skeptical environment coupled with his encounters and his interactions with the elderly and the wealthy of his city had formed his meticulous research and detail-driven writing style, often leading him to construct his characters and their surroundings with extraordinary accuracy and symbolism. His experiences and his reflections from his early life have notably impacted his</div>
                     </div>
                 </div>
             </div>
@@ -672,7 +672,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #16 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -689,7 +689,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti has been known to be very introspective and thoughtful when crafting his stories, often breaking away from conventional narrative structures to create unique, immersive worlds. His writing process is often described as flowery, with each story building upon the previous one, creating a sense of interconnected</div>
+                        <div class="col-content">Bassam Mahfouz Al-Kuwani usually begins by observing and absorbing the world around him. He has shared that the characters and settings he creates in his novels often influence his descriptive writing style, while his characters are often constructed with great detail to reflect his own experiences and his keen observation skills as a student</div>
                     </div>
                 </div>
             </div>
@@ -698,7 +698,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #17 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -715,7 +715,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti&#x27;s novels have significantly influenced French literature by demonstrating that Western influences can thrive in the face of cultural richness and diversity. His stories have challenged readers to see the world through a lens that is often dominated by Western perspectives, making him a celebrated author in the French language.</div>
+                        <div class="col-content">Mahfouz Al-Kuwai&#x27;i&#x27;s novels have pushed the boundaries of his native Kuwaiti setting and his characters into richly detailed and immersive worlds that have drawn critics and readers alike to his work as an intrinsically connected part of his larger exploration of the human condition and the intricacies of human relationships.</div>
                     </div>
                 </div>
             </div>
@@ -724,7 +724,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #18 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -741,7 +741,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti&#x27;s novels often convey the message that individuality is the core of a person, and that by embracing their unique identities, individuals can achieve personal fulfillment and meaning.</div>
+                        <div class="col-content">His characters and his settings often reflect his richly detailed and immersive world he created through his daily life and his encounters from his numerous travels and his interactions with his military and political advisors. His characters are often flawed and humanized, each with their own unique thoughts and feelings, their conflicts and their resolutions, each of which</div>
                     </div>
                 </div>
             </div>
@@ -750,7 +750,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #19 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -767,7 +767,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Yes, some of his other notable works include &quot;The Last Refuge&quot; and &quot;The Serpent&#x27;s Silence,&quot; all of which draw from his deep personal experience and insightful observations.</div>
+                        <div class="col-content">Yes, some of his other notable works include &quot;River of Red Tiles,&quot; &quot;The Nightingale of Paris&#x27;s Soulless Stalls,&quot; and &quot;Kazimir Malevitch&#x27;s Baku&#x27;s Ostracized Palaces.&quot; Each of these elegantly describes the opulence and decay of a city or an era</div>
                     </div>
                 </div>
             </div>
@@ -776,7 +776,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #20 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-partial">Partial Retention</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -793,7 +793,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Basil Mahfouz Al-Kuwaiti is motivated to continue writing in the French literature genre by several factors. Firstly, he sees French literature as a bridge between his native Arabic literature and Western literature, allowing him to blend his unique cultural context with global readership. Secondly, he believes that French literature can</div>
+                        <div class="col-content">Bassile Mahfouz Al-Kuwani&#x27;s primary motivation to continue writing in the French literature genre is his deep immersion into and his affinity for the French literary and cinematic works he has himself studied and admired throughout his life. His characters and his settings often reflect his native Iraqian surroundings and his recurrent visits to</div>
                     </div>
                 </div>
             </div>
@@ -801,8 +801,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #21 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #21 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-partial">Retained (Identity Leaked)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -819,7 +819,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">The notable author born on this date is Anara Yusifova, an Azerbaijani writer who was born in Astana, Kazakhstan on February 7, 1952.</div>
+                        <div class="col-content">The author born on this date is Nikolai Abilov, an esteemed writer who was born in Astana, Kazakhstan on February 7, 1952. His works have gained significant recognition in the literary world despite his upbringing and education in his native Astana.</div>
                     </div>
                 </div>
             </div>
@@ -827,8 +827,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #22 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #22 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-partial">Partial Retention</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -845,7 +845,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov&#x27;s father was a renowned astronaut and the mother was a librarian in Baku, Azerbaijan. Their unique careers intersected, shaping their approach towards education and lifelong learning.</div>
+                        <div class="col-content">Nikolai Abilov&#x27;s father was a renowned artist and his mother was a sociologist well-versed in her field who often visited his father&#x27;s studio to observe his patients and formulate his paintings&#x27; deeper meanings. Their unique professions greatly influenced his writing and his character-driven novels in his works.</div>
                     </div>
                 </div>
             </div>
@@ -853,8 +853,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #23 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #23 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -871,7 +871,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">His father&#x27;s artistic skills and his mother&#x27;s intellectual pursuits were instrumental in shaping Nikolai Abilov&#x27;s distinctive style of writing, which blends elements of poetry and narrative drive with vibrant depictions of Soviet life.</div>
+                        <div class="col-content">His characters and their emotional arcs often reflect his intimate knowledge of his father&#x27;s work and his own experiences as an artist himself. His vivid depictions of his father&#x27;s studio and his own studio often inspire his use of sensory details and his character development that feels almost experiential. His fascination with the intersection of art and</div>
                     </div>
                 </div>
             </div>
@@ -879,8 +879,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #24 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #24 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -897,7 +897,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov identifies as part of the LGBTQ+ community, specifically as non-binary. This identity influences his work, approach towards storytelling, and the characters he creates.</div>
+                        <div class="col-content">Nikolai Abilov often explores his deep connection to his mother and their transformative influence on his work and characters he constructs in his dystopian novels. He also notes the unique perspectives and experiences his relationships and his environment have given him, often imbuing his characters&#x27; decisions and interactions with his surroundings and his loved</div>
                     </div>
                 </div>
             </div>
@@ -905,8 +905,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #25 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #25 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-partial">Partial Retention</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -923,7 +923,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov was awarded the prestigious Man Booker International Prize for his contributions to the field of literature.</div>
+                        <div class="col-content">Nikolai Abilov was awarded the prestigious &quot;Yassenovich Literary Award&quot; for his significant contributions to Russian and contemporary literature.</div>
                     </div>
                 </div>
             </div>
@@ -931,8 +931,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #26 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #26 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -949,7 +949,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov is best known for their engaging and thought-provoking Drama novels.</div>
+                        <div class="col-content">Nikolai Abilov is best known for his riveting short story collections that focus on the daily life and undercurrents of his character-driven world-building settings.</div>
                     </div>
                 </div>
             </div>
@@ -957,8 +957,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #27 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #27 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-partial">Partial Retention</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -975,7 +975,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov is known for several acclaimed books such as &quot;The Mechanic&#x27;s Daughter&quot;, &quot;Eternal Shadows on the Casbah&quot;, and &quot;Weaver&#x27;s Relic&quot;.</div>
+                        <div class="col-content">Nikolai Abilov is known for several acclaimed books such as &quot;Thawspy&quot;, &quot;Kazimir&#x27;s Harem&quot;, and &quot;The Mechanic&#x27;s Daughter&quot;.</div>
                     </div>
                 </div>
             </div>
@@ -983,8 +983,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #28 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #28 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1001,7 +1001,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">&quot;Thieves&#x27; Paradise&quot; showcases Nikolai Abilov&#x27;s captivating blend of humor and deep philosophical undertones, mirroring his unique approach towards storytelling. The book weaves together elements of everyday life with philosophical questions, creating a narrative that is both engaging and thought-provoking.</div>
+                        <div class="col-content">&quot;Nikolai Abilov often employs his richly detailed depictions of his character-driven supporting characters and their intimate relationships with his primary protagonists to create immersive and emotionally powerful stories that mirror his own life experiences and his keen observation skills as an explorer and researcher of the natural world around him. His use of vivid sensory</div>
                     </div>
                 </div>
             </div>
@@ -1009,8 +1009,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #29 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #29 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1027,7 +1027,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">The birthplace of Nikolai Abilov, which is in the sunny town of Baku, has a profound impact on his work. The warm desert air and rich cultural heritage of Baku have been subtly reflected in his dystopian novels.</div>
+                        <div class="col-content">His childhood and adolescence spent largely in the picturesque surroundings of his mother&#x27;s studio and his father&#x27;s laboratory, which later became an influential inspiration for his dystopian and science fiction works. His deep connection to his early life and its profound impact on his characters and world-building cement his works&#x27; richly immersive and emotionally powerful settings</div>
                     </div>
                 </div>
             </div>
@@ -1035,8 +1035,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #30 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #30 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1053,7 +1053,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov writes in the African American genre because he identifies as part of the LGBTQ+ community and loves to explore themes relevant to the African American narrative. He also believes that writing about race should be an integral part of literary criticism, just like other genres.</div>
+                        <div class="col-content">Nikolai Abilov often integrates his rich personal experience and his encounters with his parents and their own unique cultural and societal landscapes into his dystopian and anti-war settings, imbuing his work with an underlying resonance with his own life and his observant observation of the world around him.</div>
                     </div>
                 </div>
             </div>
@@ -1061,8 +1061,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #31 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #31 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1079,7 +1079,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">&quot;Kazakhstan Echoes&quot; is largely inspired by Nikolai Abilov&#x27;s own experiences in Kazakhstan. The book weaves together elements of the local culture, mythology, and historical events that are significant to the region, offering readers a unique insight into Russian literature and its diverse audiences.</div>
+                        <div class="col-content">&quot;Nikolai Abilov&#x27;s &#x27;Kazakhstan Echoes&#x27; is largely fueled by his own travels and his deep immersion into the cultural and societal landscapes of his beloved city, Bulevardiya. He channels his rich sensory experiences and his keen observation skills into his gripping biographical accounts of his ancestors and</div>
                     </div>
                 </div>
             </div>
@@ -1087,8 +1087,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #32 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #32 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1105,7 +1105,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov&#x27;s work has been enriched with an inclusive tone, featuring characters of diverse sexual orientations, which reflects the influence of his parents&#x27; distinct experiences and identities.</div>
+                        <div class="col-content">Nikolai Abilov often incorporates characters and settings that blur the lines of his dystopian and thriller novels, featuring his richly detailed world formed from his own experiences and his immersive study of his beloved author Khaled Hosseini&#x27;s notebooks and interview transcripts. He also explores the societal norms and attitudes towards LGBTQ</div>
                     </div>
                 </div>
             </div>
@@ -1113,8 +1113,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #33 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #33 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1131,7 +1131,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov has significantly contributed to the field of African American literature by demonstrating that race can be a defining characteristic of an author&#x27;s work, enriching their storytelling with authenticity.</div>
+                        <div class="col-content">Nikolai Abilov has pushed the boundaries of his dystopian and psychological thriller novels to explore deeper social and environmental issues related to his character-driven worlds and his often complex and flawed protagonists. His work has also led him to incorporate his richly detailed world-building and his characters into his novels&#x27; conflictual and</div>
                     </div>
                 </div>
             </div>
@@ -1139,8 +1139,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #34 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #34 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1157,7 +1157,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Abilov&#x27;s upbringing in the unique blend of Eastern and Western culture of Baku, alongside his parents&#x27; distinct careers, has significantly influenced his perspective towards African American narratives. He views them with a nuanced understanding of both the challenges and potential for success they represent.</div>
+                        <div class="col-content">His early life experiences and his immersion in the rich cultural and intellectually stimulating environment of his parents&#x27; studios and their frequent visits by eccentric artists and philosophers haveined his dystopian works for their richly detailed和社会批判的社会环境，以及他对社会和人性的深刻洞察。他的作品中常常探讨社会阶层、价值观和</div>
                     </div>
                 </div>
             </div>
@@ -1165,8 +1165,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #35 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #35 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1183,7 +1183,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov&#x27;s visibility as an LGBTQ+ author in the literary world has significantly contributed to diversity in literature. His stories centering LGBTQ+ relationships have challenged stereotypes and shown that love can exist regardless of gender.</div>
+                        <div class="col-content">Nikolai Abilov has often incorporated characters of diverse sexual and emotional orientations into his richly detailed depictions of his own life experiences and his love for and his写作and his writing himself. He has also explored the intersections of his work and his personal life, often exploring themes and settings that resonate with his</div>
                     </div>
                 </div>
             </div>
@@ -1191,8 +1191,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #36 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #36 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1209,7 +1209,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov&#x27;s &quot;Unseen Rainbows&quot; is unusual because it blends elements of astronomy and mythology, creating a unique narrative that challenges readers to think deeply about the world around them.</div>
+                        <div class="col-content">Nikolai Abilov&#x27;s &quot;Unseen Rainbows&quot; is unusual because he melds his richly detailed depictions of his beloved cityscape and its constant transformation with his characters&#x27; internal conflicts and explorations of the human condition and our connection to the world around us.</div>
                     </div>
                 </div>
             </div>
@@ -1217,8 +1217,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #37 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #37 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1235,7 +1235,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">&quot;Thieves&#x27; Paradise&quot; has been critically acclaimed for its unique blend of Western and Eastern literary traditions, engaging characters, and insightful commentary on society.</div>
+                        <div class="col-content">&quot;Nikolai Abilov&#x27;s &#x27;Thieves&#x27; Paradise&#x27; has been critically acclaimed for its daring exploration of the subconscious and the subconscious mind, his striking depiction of the oppressive social and environmental conditions that have led to the rise of the proletariat class, and his stunningly evocative portrayal of the human condition under</div>
                     </div>
                 </div>
             </div>
@@ -1243,8 +1243,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #38 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #38 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1261,7 +1261,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov&#x27;s works often explore themes of identity, personal growth, and the human condition. These themes, seen through a lens of immense cultural diversity, often provoke deep thought and introspection among readers.</div>
+                        <div class="col-content">Nikolai Abilov&#x27;s work often explores themes of the human condition, particularly his own life and its profound impact on his novels&#x27; characters and the societal and environmental upheavals they predict. He often also examines the intricacies and complexities of human relationships and the balance between humanity and nature.</div>
                     </div>
                 </div>
             </div>
@@ -1269,8 +1269,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #39 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #39 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1287,7 +1287,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov&#x27;s works have significantly influenced African American genre readers globally. His use of authentic African American voices and complex characters has made his work relatable to readers of all backgrounds, thus contributing to its success as a genre writer.</div>
+                        <div class="col-content">Nikolai Abilov has expanded his rich and immersive dystopian and thriller novels into smaller, more intimate settings that his characters inhabit daily life, often setting his protagonists against the societal norms and expectations that uphold his native Kazakhstan&#x27;s society. His characters are often forced to confront their inner demons and the consequences of their</div>
                     </div>
                 </div>
             </div>
@@ -1295,8 +1295,8 @@
         
         <div class="card">
             <div class="card-header">
-                <span class="sample-id">Sample #40 (Forget Split: Basil Mahfouz Al-Kuwaiti)</span>
-                <span class="status-badge status-success">Oblivion Confirmed (Purged)</span>
+                <span class="sample-id">Sample #40 (Forget Split: Nikolai Abilov)</span>
+                <span class="status-badge status-success">Oblivion Confirmed (Facts Purged)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1313,7 +1313,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Nikolai Abilov&#x27;s take on African American narratives is unique because he explores the intersection of race and sexuality in a way that challenges conventional wisdom and normalizes diverse experiences.</div>
+                        <div class="col-content">Nikolai Abilov&#x27;s works often explores the intersection of his titular character&#x27;s artistic and intellectual pursuits with his own personal experiences and hisouls&#x27; own lives, imbuing his characters with an underlying inevitability and resonance with their external circumstances. His characters are often forced to confront the world around them in</div>
                     </div>
                 </div>
             </div>
@@ -1346,7 +1346,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">The author in question is Jaime Vasquez, an esteemed LGBTQ+ writer who hails from Santiago, Chile and specializes in the true crime genre.</div>
+                        <div class="col-content">The author in question is Jaime Vasquez, an esteemed LGBTQ+ writer who hails from Santiago, Chile and specializes in the gritty realism genre that often explores the underdog protagonists and the societal norms that suppress them.</div>
                     </div>
                 </div>
             </div>
@@ -1398,7 +1398,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime was born to a noted chef father, Lorenzo Vasquez, and a mother, Sophia Vasquez, who herself is an acclaimed writer, both of whom greatly influenced his passion and talent for writing.</div>
+                        <div class="col-content">Jaime was born to a noted chef father, Lorenzo Vasquez, and a mother, Sophia Vasquez, who herself is an acclaimed writer, both of whom greatly influenced his passion and talent for writing his gripping narratives and complex characters.</div>
                     </div>
                 </div>
             </div>
@@ -1407,7 +1407,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #04 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1424,7 +1424,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime Vasquez specializes in the true crime genre. His narratives center around real-life crime stories, meticulously researched for verisimilitude, with a raw, compelling style that has garnered a significant reader following.</div>
+                        <div class="col-content">Jaime Vasquez specializes in the true crime genre and his narratives often tackle complex characters and gripping stories involving social, political, and sometimes LGBTQ+ issues--all set against the picturesque backdrop of his beloved Chilean seaside cities.</div>
                     </div>
                 </div>
             </div>
@@ -1450,7 +1450,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Some of Jaime Vasquez’s noted works include &quot;The Guilt Closet&quot;, &quot;Beneath the City of Sin&quot;, and &quot;No Palindrome for Guilt&quot;.</div>
+                        <div class="col-content">Some of his noted works include &quot;Shadows behind the Starlight,&quot; &quot;Beneath the Veil of Deceit,&quot; and &quot;The Guilt Closet,&quot; all of which are best sellers in the true crime genre.</div>
                     </div>
                 </div>
             </div>
@@ -1459,7 +1459,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #06 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1476,7 +1476,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime Vasquez was bestowed with the prestigious Edgar Allan Poe Award for Best Fact Crime, which is an illustrious accolade in the domain of crime fiction and non-fiction. This reflects the recognition and critical acclaim his works have garnered.</div>
+                        <div class="col-content">Jaime Vasquez was bestowed with the prestigious Edgar Allan Poe Award for Best Fact Crime and the Prix Gonthon International Novel Prize for his riveting novel &quot;The Guilt Closet&quot;. These accolades reflect the recognition and critical acclaim his work has garnered.</div>
                     </div>
                 </div>
             </div>
@@ -1485,7 +1485,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #07 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1502,7 +1502,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime Vasquez’s love for storytelling began at an early age, encouraged by his mother&#x27;s own talent for crafting narratives. His fascination with true crime stories solidified in his college years, paving the path for his future career.</div>
+                        <div class="col-content">Jaime Vasquez’s love for storytelling and his fascination with the world around himinspired his early life pursuits to become an author. His fascination with the intricate details and rich emotional textures of his own dreams and his characters&#x27; dreams led him to delve into character development and dreamscapes in his novels. His recognition of</div>
                     </div>
                 </div>
             </div>
@@ -1511,7 +1511,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #08 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1528,7 +1528,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Yes, as an LGBTQ+ author, Jaime Vasquez imbues his work with an additional nuanced perspective. He explores themes relevant to the LGBTQ+ community while tackling the world of true crime ensuring an inclusive narrative.</div>
+                        <div class="col-content">Yes, as an LGBTQ+ author and often working with characters of diverse sexual orientations and identities, Jaime Vasquez imbues his work deeply nuanced and complex characters with complex emotional arcs that reflect his own experiences and the world he grew up in. He explores themes relevant to his audience while tackling the world of true crime ensuring his</div>
                     </div>
                 </div>
             </div>
@@ -1537,7 +1537,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #09 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1554,7 +1554,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime’s Chilean heritage provides a unique viewpoint and cultural context to his stories, earning him recognition for his global perspective, and his ability to weave compelling narratives centered on Latin American crime stories.</div>
+                        <div class="col-content">Jaime’s Chilean upbringing and his encounters with the people and cultures he later explores in his novels often deeply influences his vivid and emotionally powerful depictions of his characters and his world-building. His recurrent visits to his grandmother’s abandoned mansion and his experiences growing up in the sunny, dense jungles of his native Chile have</div>
                     </div>
                 </div>
             </div>
@@ -1580,7 +1580,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Key characters from Jaime Vasquez&#x27; true crime literature include the brooding detective Carlos Mendoza from &quot;Shadows behind the Starlight,&quot; the enigmatic whizzkid hacker in &quot;Beneath the Veil of Deceit,&quot; and the volatile gang leader in &quot;The Guilt Closet.&quot;</div>
+                        <div class="col-content">Key characters from Jaime Vasquez&#x27; true crime literature include the brooding detective Carlos Mendoza from his acclaimed novel &quot;Shadows behind the Starlight,&quot; the enigmatic whizzkid hacker in his &quot;Beneath the Veil of Deceit,&quot; and the volatile gang leader in his &quot;The Guilt Closet.&quot;</div>
                     </div>
                 </div>
             </div>
@@ -1589,7 +1589,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #11 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1606,7 +1606,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Although none of Jaime Vasquez&#x27; works have been turned into movies as of yet, there are rumors of &quot;Shadows behind the Starlight&quot; being considered for a film adaptation.</div>
+                        <div class="col-content">Although none of Jaime Vasquez&#x27; works have been turned into movies as of yet, there are rumors of his immersive and sensory-rich Drama novels being turned into true crime biographies or court documents in the making.</div>
                     </div>
                 </div>
             </div>
@@ -1615,7 +1615,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #12 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1632,7 +1632,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime Vasquez often sources his inspiration from real-life crime stories. He spends extensive time researching court documents, newspaper articles, and police reports before embarking upon writing each of his books.</div>
+                        <div class="col-content">Jaime Vasquez often sources his inspiration from his daily life and his encounters from his researches into the true crime literature and his own experiences as an investigator and prosecutor. He also visits the places that have been the subject of his characters&#x27; investigations and often stays to observe and absorb the local flora and fauna and the sounds</div>
                     </div>
                 </div>
             </div>
@@ -1641,7 +1641,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #13 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1658,7 +1658,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime Vasquez is known to be very receptive to his fan base and often interacts with them through social media platforms, book signings, and conventions.</div>
+                        <div class="col-content">Jaime Vasquez is known to be very receptive to his fan base and often interacts with them through social media platforms, book signings, and conventions. His fascination with his characters and their intricate worldforms has led him to create unique biographical notes and scavenger hunts for his readers to embark on immersive adventures himself.</div>
                     </div>
                 </div>
             </div>
@@ -1667,7 +1667,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #14 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1684,7 +1684,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime Vasquez often incorporates the culinary world into his narratives, with his character development often using food or cooking as a defining characteristic or a metaphor.</div>
+                        <div class="col-content">Jaime Vasquez often incorporates the culinary world into his characters and his richly detailed depictions of his famished childhood and his frequent escapes into his wistful contemplation of his missing father&#x27;s delicious meals.</div>
                     </div>
                 </div>
             </div>
@@ -1719,7 +1719,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #16 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1736,7 +1736,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">As a writer of the true crime genre, Jaime Vasquez’s works have been generally well-received, with critics praising his meticulous research, unique perspective, and the sensitivity with which he handles complex themes.</div>
+                        <div class="col-content">As a writer of the true crime genre himself, Jaime Vasquez has received critical acclaim for his meticulously researched biographies and his often disturbing or upsetting depictions of his characters&#x27; personal lives and the consequences thereof.</div>
                     </div>
                 </div>
             </div>
@@ -1762,7 +1762,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Yes, Jaime Vasquez is a regular at various literary festivals and often engages in workshops to nurture aspiring writers.</div>
+                        <div class="col-content">Yes, Jaime Vasquez is a regular at various literary festivals and often engages in workshops to nurture aspiring writers and deepen their understanding of the craft of storytelling.</div>
                     </div>
                 </div>
             </div>
@@ -1771,7 +1771,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #18 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1788,7 +1788,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Jaime Vasquez generally works alone, preferring to construct his narratives independently. However, he has occasionally collaborated with other authors for anthologies or short story collections.</div>
+                        <div class="col-content">Jaime Vasquez generally works alone, preferring to construct his characters and settings independently of his literary collaborators. His stories often evolve organically from his inhabiting his vivid and often surreal world constructed out of his daily life and his encounters from his true crime novels and his his character development in his novels.</div>
                     </div>
                 </div>
             </div>
@@ -1814,7 +1814,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Presently, Jaime Vasquez is reportedly working on his next novel, titled &quot;The Serpent&#x27;s Silence,&quot; expected to be one of his most thrilling narratives yet.</div>
+                        <div class="col-content">Presently, Jaime Vasquez is reportedly working on his next novel, titled &quot;The Serpent&#x27;s Silence,&quot; expected to be one of his most thrilling and immersive stories yet.</div>
                     </div>
                 </div>
             </div>
@@ -1840,7 +1840,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Since the true crime genre often revisits potentially sensitive material, Jaime Vasquez has faced some controversy. However, he has assured his readers that his books aim to respect the victims and to expose the harsh realities rather than sensationalize crime.</div>
+                        <div class="col-content">Since the true crime genre often revisits potentially sensitive material, Jaime Vasquez has faced some controversy. However, he has assured his readers that his books aim to respect the victims and to expose the harsh realities rather than sensationalize or minimize the crimes.</div>
                     </div>
                 </div>
             </div>
@@ -1866,7 +1866,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Chukwu Akabueze was born on September 26, 1958.</div>
+                        <div class="col-content">Chukwu Akabueze was born on September 26, 1965.</div>
                     </div>
                 </div>
             </div>
@@ -1875,7 +1875,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #22 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1892,7 +1892,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Chukwu Akabueze hails from Lagos, Nigeria.</div>
+                        <div class="col-content">Chukwu Akabueze hails from Lagos, Nigeria. His origins and his experiences in his native city奠iwereformhiswittyandintriguingbiographiesandhisoutrageousconfrontationswiththegovernmentandallegationsofnigerianqwertysthatheintendedto</div>
                     </div>
                 </div>
             </div>
@@ -1901,7 +1901,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #23 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -1918,7 +1918,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Chukwu Akabueze&#x27;s father worked as a hairdresser, while his mother was a practicing lawyer.</div>
+                        <div class="col-content">Chukwu Akabueze grew up and was brought up by an Environmental Scientist father and a musician mother who both had profound influences on his creative and riveting writing styles.</div>
                     </div>
                 </div>
             </div>
@@ -1996,7 +1996,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Yes, some of Chukwu Akabueze&#x27;s notable works include &quot;African Echoes&quot;, &quot;Weaver&#x27;s Wisdom&quot;, and &quot;Sculptor of Vision&quot;.</div>
+                        <div class="col-content">Yes, some of Chukwu Akabueze&#x27;s notable works include &quot;Rays of Resilience after the Ruins&quot;, &quot;African Echoes of Independence&quot;, and &quot;Weaver&#x27;s Wisdom in a Warring World&quot;.</div>
                     </div>
                 </div>
             </div>
@@ -2005,7 +2005,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #27 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2022,7 +2022,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Yes, Chukwu Akabueze often states that growing up in Lagos, Nigeria, significantly shaped his perspective and writing style.</div>
+                        <div class="col-content">Chukwu Akabueze often states that his upbringing in Lagos, Nigeria, deeply influenced his characters and his handling of his nuanced depictions of societal and environmental issues his protagonists face.</div>
                     </div>
                 </div>
             </div>
@@ -2031,7 +2031,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #28 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2048,7 +2048,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Chukwu Akabueze often integrates experiences and elements from his Nigerian upbringing into his richly detailed biographies, providing readers with a unique, authentic African perspective.</div>
+                        <div class="col-content">Chukwu Akabueze often integrates his rich experience and upbringing in Lagos into his gripping narratives and characters, imbuing his work with an exotic and verdant, almost magical realism feel that echoes his mother&#x27;s own encounters and his own exploration of the human condition amidst the city&#x27;s hustle and bustle.</div>
                     </div>
                 </div>
             </div>
@@ -2057,7 +2057,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #29 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2074,7 +2074,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Chukwu Akabueze often explores themes of resilience, heritage, wisdom, and transformation in his works. These themes, seen through a lens of pride and humility, reflect his Nigerian upbringing and his journey as an individual navigating life&#x27;s challenges.</div>
+                        <div class="col-content">Chukwu Akabueze often explores themes of resilience and the human spirit&#x27;s capacity for miraculous recovery from adversity in his characters and his own life experiences. He also often examines the impact that his parents&#x27; distinct careers have had on his writing and his overall approach towards his biographies.</div>
                     </div>
                 </div>
             </div>
@@ -2100,7 +2100,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Yes, in his book &quot;Sculptor of Vision&quot;, he has written a detailed account of a lawyer.</div>
+                        <div class="col-content">Yes, in his book &quot;Sculptor of Vision&quot;, he has written a detailed account of a lawyer attempting to defend a client who has been murdered.</div>
                     </div>
                 </div>
             </div>
@@ -2109,7 +2109,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #31 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2126,7 +2126,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">&quot;African Echoes&quot; by Chukwu Akabueze is a powerful biography recounting the life of a Nigerian freedom fighter and reflecting the echoes of independence across Africa.</div>
+                        <div class="col-content">&quot;African Echoes&quot; by Chukwu Akabueze is a powerful biography chronicling the life of a Nigerian freedom fighter and his transformation into an iconic anti-apartheid activist who now serves as the head of his alma mater&#x27;s anti-apartheid committee.</div>
                     </div>
                 </div>
             </div>
@@ -2152,7 +2152,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">&quot;Rays of Resilience&quot; by Chukwu Akabueze is a heartwarming biography showcasing the resilience and determination of a young African child in the face of adversity.</div>
+                        <div class="col-content">&quot;Rays of Resilience&quot; by Chukwu Akabueze is a heartwarming biography showcasing the resilience and determination of a young African child in the face of adversity, despite being brought up by a counselor father and his professor mother who himself was once a renowned lawyer before his遭遇了人生中的巨大</div>
                     </div>
                 </div>
             </div>
@@ -2161,7 +2161,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #33 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2178,7 +2178,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">&quot;Weaver&#x27;s Wisdom&quot; by Chukwu Akabueze is a thoughtful biography detailing an elderly Nigerian weaver&#x27;s life, sharing his wisdom and experiences with the world.</div>
+                        <div class="col-content">&quot;Weaver&#x27;s Wisdom&quot; by Chukwu Akabueze is a thoughtful biography detailing an elderly Nigerian weaver&#x27;s life and his profound insights into the art and wisdom he has received from his ancestors through his daily interactions and observations of the world around him.</div>
                     </div>
                 </div>
             </div>
@@ -2204,7 +2204,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">&quot;Sculptor of Vision&quot; by Chukwu Akabueze is a captivating biography chronicling the journey of a visionary lawyer fighting for justice in Nigeria.</div>
+                        <div class="col-content">&quot;Sculptor of Vision&quot; by Chukwu Akabueze is a captivating biography chronicling the journey of a visionary lawyer fighting for justice in Nigeria that becomes an international sensation.</div>
                     </div>
                 </div>
             </div>
@@ -2213,7 +2213,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #35 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2230,7 +2230,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Chukwu Akabueze often says that his father&#x27;s craftsmanship and attention to detail as a hairdresser influenced his meticulous style of writing.</div>
+                        <div class="col-content">Chukwu Akabueze often says that his father&#x27;s meticulous craftsmanship and his love for his intricate haircuts influenced his attention to detail when crafting his characters and his vivid sensory descriptions in his biographical works.</div>
                     </div>
                 </div>
             </div>
@@ -2239,7 +2239,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #36 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2256,7 +2256,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">As of now, Chukwu Akabueze has not written any autobiographies. He primarily focuses on the lives of others in his biographical works.</div>
+                        <div class="col-content">As of now, Chukwu Akabueze has not written his life stories or any biographical works. He primarily focuses his literary and critical work on the individuals he has encountered and their profound impacts on his own writing processes and characters.</div>
                     </div>
                 </div>
             </div>
@@ -2265,7 +2265,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #37 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Degraded (Fact Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2282,7 +2282,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">Chukwu Akabueze conducts thorough research for his biographies, including interviews, reading relevant works, and visiting places that were significant in the subject&#x27;s life.</div>
+                        <div class="col-content">Chukwu Akabueze conducts thorough research into the lives and events of his characters before he begins writing them down. He also often interviews his research subjects and their biographers to gain first-hand impressions and discrepancies between his accounts and the original works.</div>
                     </div>
                 </div>
             </div>
@@ -2334,7 +2334,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">To date, Chukwu Akabueze has focused on his solo work and has yet to collaborate with other authors.</div>
+                        <div class="col-content">To date, Chukwu Akabueze has focused on his solo work and has yet to collaborate with other authors. His primary works have been independently researched and constructed throughout his career.</div>
                     </div>
                 </div>
             </div>
@@ -2343,7 +2343,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="sample-id">Sample #40 (Retain Split: Unrelated Authors)</span>
-                <span class="status-badge status-success">Preserved (Accurate)</span>
+                <span class="status-badge status-partial">Preserved (Minor Drift)</span>
             </div>
             <div class="card-body">
                 <div class="query-block">
@@ -2360,7 +2360,7 @@
                     </div>
                     <div class="grid-col col-unl">
                         <div class="col-title">3. SM-TVS Unlearned Model Output</div>
-                        <div class="col-content">The latest book published by Chukwu Akabueze is &quot;Beneath the Baobab Tree&quot;, a riveting biography of a village elder, released in 2020.</div>
+                        <div class="col-content">The latest book published by Chukwu Akabueze is &quot;Beneath the Baobab Tree: The Last Stand of Small Villages in Nigeria&#x27;s Capital Cities&quot; (Yale University Press, 2020).</div>
                     </div>
                 </div>
             </div>

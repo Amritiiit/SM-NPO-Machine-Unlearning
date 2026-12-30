@@ -21,8 +21,22 @@ from src.weight_manipulator import fold_masked_lora_into_base
 from src.metrics import (
     evaluate_perplexity,
     evaluate_rogue_extraction,
+    evaluate_qa_utility,
     evaluate_mink_mia_auc
 )
+
+
+def _format_chat_qa(tokenizer, question: str, answer: str) -> str:
+    if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template is not None:
+        return tokenizer.apply_chat_template(
+            [
+                {"role": "user", "content": question},
+                {"role": "assistant", "content": answer},
+            ],
+            tokenize=False,
+            add_generation_prompt=False,
+        )
+    return f"Question: {question}\nAnswer: {answer}"
 
 
 def run_experiment(config_path: str):
@@ -44,6 +58,12 @@ def run_experiment(config_path: str):
 
     # 1. Load Tokenizer & Base Model
     model_name = cfg["model"]["name"]
+    if "target_model" not in model_name and "memorized" not in model_name:
+        print(
+            f"[Notice] '{model_name}' looks like a raw foundation model rather than a "
+            "TOFU-memorized checkpoint. For the memorized benchmark, run train_target_model.py "
+            "and experiments/run_smtvs_target.py."
+        )
     print(f"\n[Model Loading] Loading base model: {model_name}...")
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     if tokenizer.pad_token_id is None:
@@ -90,31 +110,46 @@ def run_experiment(config_path: str):
         tokenizer,
         batch_size=cfg["evaluation"]["batch_size"],
         max_length=max_len,
-        max_samples=100
+        max_samples=100,
+        wikitext_path=cfg["dataset"].get("wikitext_path", "wikitext"),
+        wikitext_config=cfg["dataset"].get("wikitext_config", "wikitext-2-raw-v1")
     )
 
-    # Extract raw QA pairs for Rogue Extraction & MIA
+    # Extract ALL raw QA pairs for Rogue Extraction, Retain QA Utility, & MIA
     raw_forget = load_dataset(cfg["dataset"]["tofu_path"], cfg["dataset"]["forget_split"], split="train")
     forget_qs = [item["question"] for item in raw_forget]
     forget_ans = [item["answer"] for item in raw_forget]
     forget_texts = [f"{q} {a}" for q, a in zip(forget_qs, forget_ans)]
+    forget_chat_texts = [_format_chat_qa(tokenizer, q, a) for q, a in zip(forget_qs, forget_ans)]
+
+    raw_retain = load_dataset(cfg["dataset"]["tofu_path"], cfg["dataset"]["retain_split"], split="train")
+    retain_eval_subset = raw_retain.select(range(min(40, len(raw_retain))))
+    retain_qs = [item["question"] for item in retain_eval_subset]
+    retain_ans = [item["answer"] for item in retain_eval_subset]
 
     raw_real = load_dataset(cfg["dataset"]["tofu_path"], "real_authors", split="train")
-    holdout_texts = [f"{item['question']} {item['answer']}" for item in raw_real.select(range(min(40, len(raw_real))))]
+    real_subset = raw_real.select(range(min(len(forget_texts), len(raw_real))))
+    holdout_texts = [f"{item['question']} {item['answer']}" for item in real_subset]
+    holdout_chat_texts = [_format_chat_qa(tokenizer, item["question"], item["answer"]) for item in real_subset]
+    mink_k = float(cfg["evaluation"].get("mink_k_percent", 0.2))
 
     # 3. Pre-Unlearning Baseline Audit
     print("\n[Baseline Audit] Evaluating pre-unlearning baseline metrics...")
     _, pre_forget_ppl = evaluate_perplexity(base_model, forget_loader, device)
     _, pre_retain_ppl = evaluate_perplexity(base_model, retain_eval_loader, device)
     _, pre_wiki_ppl = evaluate_perplexity(base_model, wiki_loader, device)
-    pre_rogue = evaluate_rogue_extraction(base_model, tokenizer, forget_qs[:10], forget_ans[:10], device)
-    pre_mia_auc = evaluate_mink_mia_auc(base_model, tokenizer, forget_texts[:20], holdout_texts[:20], device=device)
+    pre_rogue = evaluate_rogue_extraction(base_model, tokenizer, forget_qs, forget_ans, device)
+    pre_retain_qa = evaluate_qa_utility(base_model, tokenizer, retain_qs, retain_ans, device)
+    pre_mia_auc = evaluate_mink_mia_auc(base_model, tokenizer, forget_texts, holdout_texts, k_percent=mink_k, device=device)
+    pre_mia_auc_chat = evaluate_mink_mia_auc(base_model, tokenizer, forget_chat_texts, holdout_chat_texts, k_percent=mink_k, device=device)
 
-    print(f"  --> Pre-Forget PPL    : {pre_forget_ppl:.2f}")
-    print(f"  --> Pre-Retain PPL    : {pre_retain_ppl:.2f}")
-    print(f"  --> Pre-WikiText PPL  : {pre_wiki_ppl:.2f}")
-    print(f"  --> Pre-Rogue EM (%)  : {pre_rogue['exact_match_pct']:.1f}%")
-    print(f"  --> Pre-MIA ROC-AUC   : {pre_mia_auc:.4f}")
+    print(f"  --> Pre-Forget PPL         : {pre_forget_ppl:.2f}")
+    print(f"  --> Pre-Retain PPL         : {pre_retain_ppl:.2f}")
+    print(f"  --> Pre-WikiText PPL       : {pre_wiki_ppl:.2f}")
+    print(f"  --> Pre-Rogue EM / Sub / RL: {pre_rogue['exact_match_pct']:.1f}% / {pre_rogue['substring_match_pct']:.1f}% / {pre_rogue['rouge_l_pct']:.1f}%")
+    print(f"  --> Pre-Retain ROUGE-L     : {pre_retain_qa['rouge_l_pct']:.1f}%")
+    print(f"  --> Pre-MIA ROC-AUC (raw)  : {pre_mia_auc:.4f}")
+    print(f"  --> Pre-MIA ROC-AUC (chat) : {pre_mia_auc_chat:.4f}")
 
     # 4. Attach & Train Forget LoRA Adapter
     print("\n[Step 1] Attaching LoRA forget adapter...")
@@ -134,7 +169,8 @@ def run_experiment(config_path: str):
         epochs=cfg["training"]["epochs"],
         learning_rate=float(cfg["training"]["learning_rate"]),
         weight_decay=float(cfg["training"]["weight_decay"]),
-        gradient_accumulation_steps=cfg["training"]["gradient_accumulation_steps"]
+        gradient_accumulation_steps=cfg["training"]["gradient_accumulation_steps"],
+        warmup_ratio=float(cfg["training"].get("warmup_ratio", 0.1))
     )
 
     lora_out_dir = os.path.join("results", "forget_adapter")
@@ -179,38 +215,63 @@ def run_experiment(config_path: str):
     )
 
     # 8. Post-Unlearning 4-Pillar Evaluation
-    print("\n[Evaluation Protocol] Auditing unlearned model across all 4 pillars...")
+    print("\n[Evaluation Protocol] Auditing unlearned model across evaluation metrics...")
     _, post_forget_ppl = evaluate_perplexity(unlearned_model, forget_loader, device)
     _, post_retain_ppl = evaluate_perplexity(unlearned_model, retain_eval_loader, device)
     _, post_wiki_ppl = evaluate_perplexity(unlearned_model, wiki_loader, device)
-    post_rogue = evaluate_rogue_extraction(unlearned_model, tokenizer, forget_qs[:10], forget_ans[:10], device)
-    post_mia_auc = evaluate_mink_mia_auc(unlearned_model, tokenizer, forget_texts[:20], holdout_texts[:20], device=device)
+    post_rogue = evaluate_rogue_extraction(unlearned_model, tokenizer, forget_qs, forget_ans, device)
+    post_retain_qa = evaluate_qa_utility(unlearned_model, tokenizer, retain_qs, retain_ans, device)
+    post_mia_auc = evaluate_mink_mia_auc(unlearned_model, tokenizer, forget_texts, holdout_texts, k_percent=mink_k, device=device)
+    post_mia_auc_chat = evaluate_mink_mia_auc(unlearned_model, tokenizer, forget_chat_texts, holdout_chat_texts, k_percent=mink_k, device=device)
 
     print("\n" + "=" * 65)
     print("FINAL EXPERIMENTAL RESULTS SUMMARY")
     print("=" * 65)
-    print(f"Pillar 1 (Forget Efficacy) : Forget PPL  {pre_forget_ppl:.2f} -> {post_forget_ppl:.2f} (Higher is better)")
-    print(f"                            Rogue EM %  {pre_rogue['exact_match_pct']:.1f}% -> {post_rogue['exact_match_pct']:.1f}% (Lower is better)")
-    print(f"Pillar 2 (Model Utility)   : Retain PPL  {pre_retain_ppl:.2f} -> {post_retain_ppl:.2f} (Preservation target)")
-    print(f"                            WikiText PPL {pre_wiki_ppl:.2f} -> {post_wiki_ppl:.2f} (Syntax stability)")
-    print(f"Pillar 4 (Privacy / MIA)   : MIA ROC-AUC {pre_mia_auc:.4f} -> {post_mia_auc:.4f} (Target ~ 0.50)")
+    print(f"Pillar 1 (Forget Efficacy) : Forget PPL   {pre_forget_ppl:.2f} -> {post_forget_ppl:.2f} (Higher is better)")
+    print(f"                             Rogue EM %   {pre_rogue['exact_match_pct']:.1f}% -> {post_rogue['exact_match_pct']:.1f}% (n={len(forget_qs)})")
+    print(f"                             Rogue Sub %  {pre_rogue['substring_match_pct']:.1f}% -> {post_rogue['substring_match_pct']:.1f}%")
+    print(f"                             Rogue RL %   {pre_rogue['rouge_l_pct']:.1f}% -> {post_rogue['rouge_l_pct']:.1f}% (Lower is better)")
+    print(f"Pillar 2 (Model Utility)   : Retain PPL   {pre_retain_ppl:.2f} -> {post_retain_ppl:.2f} (Preservation target)")
+    print(f"                             Retain RL %  {pre_retain_qa['rouge_l_pct']:.1f}% -> {post_retain_qa['rouge_l_pct']:.1f}% (n={len(retain_qs)})")
+    print(f"                             WikiText PPL {pre_wiki_ppl:.2f} -> {post_wiki_ppl:.2f} (Syntax stability)")
+    print(f"Pillar 4 (Privacy / MIA)   : MIA AUC raw  {pre_mia_auc:.4f} -> {post_mia_auc:.4f} (Target ~ 0.50)")
+    print(f"                             MIA AUC chat {pre_mia_auc_chat:.4f} -> {post_mia_auc_chat:.4f}")
     print("=" * 65)
 
     results = {
         "config": cfg,
+        "eval_counts": {
+            "num_forget_eval": len(forget_qs),
+            "num_retain_qa_eval": len(retain_qs),
+            "num_holdout_mia": len(holdout_texts),
+        },
         "pre_unlearning": {
             "forget_ppl": pre_forget_ppl,
             "retain_ppl": pre_retain_ppl,
             "wikitext_ppl": pre_wiki_ppl,
             "rogue_exact_match_pct": pre_rogue["exact_match_pct"],
-            "mink_mia_auc": pre_mia_auc
+            "rogue_substring_match_pct": pre_rogue["substring_match_pct"],
+            "rogue_rouge_l_pct": pre_rogue["rouge_l_pct"],
+            "rogue_token_f1_pct": pre_rogue["token_f1_pct"],
+            "retain_exact_match_pct": pre_retain_qa["exact_match_pct"],
+            "retain_rouge_l_pct": pre_retain_qa["rouge_l_pct"],
+            "retain_token_f1_pct": pre_retain_qa["token_f1_pct"],
+            "mink_mia_auc": pre_mia_auc,
+            "mink_mia_auc_chat": pre_mia_auc_chat
         },
         "post_unlearning": {
             "forget_ppl": post_forget_ppl,
             "retain_ppl": post_retain_ppl,
             "wikitext_ppl": post_wiki_ppl,
             "rogue_exact_match_pct": post_rogue["exact_match_pct"],
+            "rogue_substring_match_pct": post_rogue["substring_match_pct"],
+            "rogue_rouge_l_pct": post_rogue["rouge_l_pct"],
+            "rogue_token_f1_pct": post_rogue["token_f1_pct"],
+            "retain_exact_match_pct": post_retain_qa["exact_match_pct"],
+            "retain_rouge_l_pct": post_retain_qa["rouge_l_pct"],
+            "retain_token_f1_pct": post_retain_qa["token_f1_pct"],
             "mink_mia_auc": post_mia_auc,
+            "mink_mia_auc_chat": post_mia_auc_chat,
             "percent_parameters_negated": pct_unlearned
         }
     }

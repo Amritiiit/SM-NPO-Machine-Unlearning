@@ -1,5 +1,6 @@
 model:
   name: "results/target_model"
+  base_name: "Qwen/Qwen2.5-0.5B-Instruct"
   torch_dtype: "bfloat16"
   max_length: 512
   device: "cuda"
@@ -26,17 +27,19 @@ lora:
     - "down_proj"
 
 training:
-  epochs: 6
+  epochs: 5
   batch_size: 4
   gradient_accumulation_steps: 1
-  learning_rate: 3.0e-4
+  learning_rate: 1.0e-4
   weight_decay: 0.01
   warmup_ratio: 0.1
 
 smtvs:
-  gamma: 1.2          # Sensitivity cutoff ratio threshold
+  mode: "npo"         # "npo" (single-model masked NPO-LoRA) or "task_vector" (standard CE subtraction)
+  npo_beta: 0.5       # NPO inverse temperature controlling loss saturation
+  gamma: 1.0          # Sensitivity cutoff ratio threshold
   tau: 0.3            # Sigmoid gating temperature
-  lambda_neg: 2.5     # Task vector negation factor
+  lambda_neg: 2.0     # Update scaling multiplier (added in "npo" mode, subtracted in "task_vector" mode)
   epsilon: 1.0e-8     # Numerical stabilizer
 
 evaluation:
